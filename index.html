@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa de Hipertrofia en Casa — Enfoque Tren Inferior</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================================
+     1. SISTEMA DE DISEÑO Y VARIABLES CSS (DARK MODE PROFESIONAL)
+     ========================================================================== */
+  :root {
+    --bg-obsidian: #0b0f19;
+    --bg-surface: #131a2a;
+    --bg-elevated: #1a2336;
+    --bg-hover: #212d45;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.28);
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --accent-teal: #14b8a6;
+    --accent-teal-dark: #0d9488;
+    --accent-teal-glow: rgba(20, 184, 166, 0.15);
+
+    --accent-coral: #f97316;
+    --accent-coral-dark: #ea580c;
+    --accent-coral-glow: rgba(249, 115, 22, 0.15);
+
+    --status-ok: #10b981;
+    --status-warn: #f59e0b;
+    --status-info: #38bdf8;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 9999px;
+
+    --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45), 0 4px 10px -2px rgba(0, 0, 0, 0.3);
+    --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+    --sidebar-width: 270px;
+  }
+
+  /* ==========================================================================
+     2. RESET Y ESTILOS BASE
+     ========================================================================== */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    color: var(--text-secondary);
+    margin-bottom: 0.9rem;
+  }
+
+  ul, ol {
+    padding-left: 1.25rem;
+    color: var(--text-secondary);
+  }
+
+  li {
+    margin-bottom: 0.45rem;
+  }
+
+  strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  /* ==========================================================================
+     3. LAYOUT PRINCIPAL (SIDEBAR + ÁREA DE CONTENIDO)
+     ========================================================================== */
+  .app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    padding: 1.5rem 1rem;
+  }
+
+  .brand-box {
+    padding: 0 0.5rem 1.25rem 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 1.25rem;
+  }
+
+  .brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-coral);
+    background: var(--accent-coral-glow);
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 0.6rem;
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  .brand-sub {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+    margin-bottom: 0;
+  }
+
+  .nav-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  .nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .nav-btn:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+
+  .nav-btn.active {
+    background: linear-gradient(135deg, var(--accent-teal-glow), rgba(20, 184, 166, 0.05));
+    border-color: rgba(20, 184, 166, 0.35);
+    color: var(--accent-teal);
+    font-weight: 600;
+  }
+
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+
+  .sidebar-footer {
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 2rem 2.25rem 5rem 2.25rem;
+    max-width: 1320px;
+    width: calc(100% - var(--sidebar-width));
+  }
+
+  /* Barra superior móvil */
+  .mobile-header {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(19, 26, 42, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.75rem 1rem;
+  }
+
+  .mobile-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.65rem;
+  }
+
+  .mobile-nav-scroll {
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .mobile-nav-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-tab {
+    white-space: nowrap;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .mobile-tab.active {
+    background: var(--accent-teal);
+    border-color: var(--accent-teal);
+    color: #042f2e;
+    font-weight: 700;
+  }
+
+  /* ==========================================================================
+     4. SECCIONES Y COMPONENTES REUTILIZABLES
+     ========================================================================== */
+  .section-view {
+    display: none;
+    animation: fadeIn 240ms ease-out;
+  }
+
+  .section-view.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .section-kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent-teal);
+    margin-bottom: 0.35rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 0.45rem;
+  }
+
+  .section-desc {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    max-width: 780px;
+    margin-bottom: 0;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-elevated {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+  }
+
+  .card-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-teal {
+    background: var(--accent-teal-glow);
+    color: var(--accent-teal);
+    border: 1px solid rgba(20, 184, 166, 0.3);
+  }
+
+  .badge-coral {
+    background: var(--accent-coral-glow);
+    color: var(--accent-coral);
+    border: 1px solid rgba(249, 115, 22, 0.3);
+  }
+
+  .badge-slate {
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .badge-warn {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+  }
+
+  .callout {
+    border-radius: var(--radius-md);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    border-left: 4px solid var(--accent-teal);
+    background: rgba(20, 184, 166, 0.07);
+  }
+
+  .callout.coral {
+    border-left-color: var(--accent-coral);
+    background: rgba(249, 115, 22, 0.08);
+  }
+
+  .callout-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+  }
+
+  /* ==========================================================================
+     5. KPI & TABLAS
+     ========================================================================== */
+  .kpi-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.1rem;
+  }
+
+  .kpi-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .kpi-value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0.25rem 0;
+  }
+
+  .kpi-sub {
+    font-size: 0.82rem;
+    color: var(--accent-teal);
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    margin: 1rem 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    text-align: left;
+  }
+
+  th {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-weight: 700;
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background: rgba(255, 255, 255, 0.015);
+  }
+
+  /* ==========================================================================
+     6. SELECTOR DE DÍAS Y SESIONES INTERACTIVAS
+     ========================================================================== */
+  .day-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .day-pill {
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 130px;
+  }
+
+  .day-pill span.day-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.75;
+  }
+
+  .day-pill:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+
+  .day-pill.active {
+    background: var(--bg-elevated);
+    border-color: var(--accent-coral);
+    box-shadow: 0 0 0 1px var(--accent-coral);
+    color: var(--text-primary);
+  }
+
+  .day-pill.active span.day-tag {
+    color: var(--accent-coral);
+    opacity: 1;
+  }
+
+  .set-checks {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-top: 0.35rem;
+  }
+
+  .set-check-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-obsidian);
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .set-check-btn.done {
+    background: var(--accent-teal);
+    border-color: var(--accent-teal);
+    color: #042f2e;
+  }
+
+  /* Temporizador flotante de descanso */
+  .rest-timer-bar {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.5rem;
+    z-index: 70;
+    background: rgba(19, 26, 42, 0.96);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem 1rem;
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .timer-display {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--accent-teal);
+    min-width: 64px;
+    text-align: center;
+  }
+
+  .timer-display.finished {
+    color: var(--accent-coral);
+    animation: pulse 0.8s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { opacity: 1; }
+    to { opacity: 0.45; }
+  }
+
+  .btn {
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--border-strong);
+  }
+
+  .btn-teal {
+    background: var(--accent-teal);
+    border-color: var(--accent-teal);
+    color: #042f2e;
+  }
+
+  .btn-teal:hover {
+    background: var(--accent-teal-dark);
+    color: #ffffff;
+  }
+
+  .btn-coral {
+    background: var(--accent-coral);
+    border-color: var(--accent-coral);
+    color: #ffffff;
+  }
+
+  .btn-coral:hover {
+    background: var(--accent-coral-dark);
+  }
+
+  /* ==========================================================================
+     7. GUÍA TÉCNICA Y DIAGRAMAS SVG
+     ========================================================================== */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.35rem;
+    align-items: center;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.65rem 0.95rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--accent-teal);
+  }
+
+  .exercise-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .exercise-card-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+  }
+
+  .exercise-visual {
+    background: radial-gradient(circle at center, #1b253b 0%, #0f1523 100%);
+    border-right: 1px solid var(--border-subtle);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .exercise-visual svg {
+    width: 100%;
+    max-width: 230px;
+    height: auto;
+  }
+
+  .visual-caption {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 0.65rem;
+  }
+
+  .exercise-body {
+    padding: 1.35rem;
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: 0.85rem;
+  }
+
+  .tech-box {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .tech-box h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-teal);
+    margin-bottom: 0.3rem;
+  }
+
+  .tech-box.warn h4 {
+    color: var(--accent-coral);
+  }
+
+  .tech-box p {
+    font-size: 0.85rem;
+    margin-bottom: 0;
+  }
+
+  /* ==========================================================================
+     8. FORMULARIOS Y SLIDERS INTERACTIVOS
+     ========================================================================== */
+  .range-slider {
+    width: 100%;
+    accent-color: var(--accent-coral);
+    cursor: pointer;
+    margin: 0.75rem 0;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.88rem;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: var(--accent-teal);
+  }
+
+  /* ==========================================================================
+     9. RESPONSIVE DESIGN
+     ========================================================================== */
+  @media (max-width: 980px) {
+    .sidebar {
+      display: none;
+    }
+    .mobile-header {
+      display: block;
+    }
+    .main-content {
+      margin-left: 0;
+      width: 100%;
+      padding: 1.25rem 1rem 5.5rem 1rem;
+    }
+    .grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .exercise-card-grid {
+      grid-template-columns: 1fr;
+    }
+    .exercise-visual {
+      border-right: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+  }
+
+  @media (max-width: 680px) {
+    .grid-2, .grid-3, .tech-grid {
+      grid-template-columns: 1fr;
+    }
+    .grid-4 {
+      grid-template-columns: 1fr;
+    }
+    .rest-timer-bar {
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      justify-content: space-between;
+      padding: 0.6rem 0.8rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVEGACIÓN MÓVIL STICKY -->
+<header class="mobile-header">
+  <div class="mobile-top-row">
+    <div>
+      <span style="font-size:0.7rem; font-weight:700; color:var(--accent-coral); text-transform:uppercase; letter-spacing:0.06em;">Hipertrofia en Casa</span>
+      <div style="font-weight:800; font-size:1rem;">Plan Tren Inferior &amp; Equilibrio</div>
+    </div>
+    <span class="badge badge-teal">4 Días / Sem</span>
+  </div>
+  <nav class="mobile-nav-scroll" id="mobileNav" aria-label="Navegación móvil"></nav>
+</header>
+
+<div class="app-shell">
+  <!-- SIDEBAR DESKTOP -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-tag">Ciencia del Deporte</div>
+      <div class="brand-title">Hipertrofia en Casa</div>
+      <p class="brand-sub">Prioridad Tren Inferior · 25 años · 45 kg</p>
+    </div>
+    <ul class="nav-list" id="desktopNav"></ul>
+    <div class="sidebar-footer">
+      <div><strong>Equipamiento:</strong> Peso corporal + Mochila</div>
+      <div style="margin-top:0.25rem;"><strong>Enfoque:</strong> Tensión mecánica &amp; RIR</div>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+
+    <!-- ======================================================================
+         SECCIÓN 1: RESUMEN Y PERFIL
+         ====================================================================== -->
+    <section id="sec-perfil" class="section-view active">
+      <div class="section-header">
+        <div class="section-kicker">01 · Diagnóstico e Integridad de Datos</div>
+        <h1 class="section-title">Evaluación Inicial y Arquitectura del Programa</h1>
+        <p class="section-desc">Planificación individualizada orientada a maximizar la hipertrofia del tren inferior y equilibrar el tren superior mediante progresión mecánica segura en el hogar.</p>
+      </div>
+
+      <!-- KPIs Rápidos -->
+      <div class="grid-4" style="margin-bottom: 1.5rem;">
+        <div class="kpi-card">
+          <div class="kpi-label">Perfil Antropométrico</div>
+          <div class="kpi-value">25 años · 45 kg</div>
+          <div class="kpi-sub">Estatura est.: 1,51 m · Subir peso</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Frecuencia Óptima</div>
+          <div class="kpi-value">4 Días / Sem</div>
+          <div class="kpi-sub">Lunes, Martes, Jueves y Viernes</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Duración por Sesión</div>
+          <div class="kpi-value">55 – 70 min</div>
+          <div class="kpi-sub">Calentamiento + series efectivas</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Volumen Semanal Base</div>
+          <div class="kpi-value">43 Series Pierna</div>
+          <div class="kpi-sub">+ 33 Series Tren Superior/Core</div>
+        </div>
+      </div>
+
+      <!-- Regla fundamental: Integridad de la información -->
+      <div class="grid-3" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <div class="card-title"><span class="badge badge-teal">Confirmados</span> Datos Verificados</div>
+          <ul>
+            <li><strong>Edad y peso:</strong> 25 años, 45 kg actuales con objetivo de aumento ponderal magro.</li>
+            <li><strong>Historial:</strong> ~1,5 años de experiencia previa en hipertrofia; actualmente inactiva y sedentaria.</li>
+            <li><strong>Marcas base:</strong> 25–30 sentadillas libres, 20 puentes de glúteos máximos y 3–4 flexiones en rodillas.</li>
+            <li><strong>Limitaciones:</strong> Sin barra de dominadas; dificultad actual en sentadilla búlgara.</li>
+            <li><strong>Logística:</strong> Espacio amplio en casa, mochila disponible para lastre y disposición a entrenar cerca del fallo.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="badge badge-coral">Estimados</span> Inferencias Razonables</div>
+          <ul>
+            <li><strong>Estatura (1,51 m):</strong> Interpretada a partir del registro original ("1.51 cm"); requiere confirmación final.</li>
+            <li><strong>Memoria muscular:</strong> La experiencia previa facilita una rápida readaptación neuromuscular en las primeras 4–6 semanas.</li>
+            <li><strong>Asimetría tren inferior/superior:</strong> Alta resistencia relativa en piernas (25–30 sentadillas) frente a fuerza inicial baja en empuje superior (3–4 flexiones en rodillas).</li>
+            <li><strong>Tolerancia al volumen:</strong> Al volver desde el sedentarismo, 10–12 series semanales por grupo muscular grande optimizan estímulo sin daño excesivo.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="badge badge-warn">Pendientes</span> Datos No Proporcionados</div>
+          <ul>
+            <li><strong>Salud médica:</strong> Confirmación definitiva de ausencia de condiciones médicas o restricciones para esfuerzos intensos.</li>
+            <li><strong>Rendimiento específico:</strong> Máximas en zancadas unilaterales, plancha abdominal y pantorrillas.</li>
+            <li><strong>Nutrición real:</strong> Ingesta calórica habitual, gramos diarios de proteína y posibles restricciones alimentarias.</li>
+            <li><strong>Recuperación:</strong> Horas y calidad de sueño nocturno y nivel diario de estrés laboral/personal.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout coral">
+        <div class="callout-title">Aviso de Seguridad y Rigor Metodológico</div>
+        <p style="margin-bottom:0;">Antes de iniciar series cercanas al fallo muscular, confirma que no presentas contraindicaciones médicas ni síntomas cardiovasculares o articulares. Asimismo, al no disponer de tu registro dietético actual, el apartado de nutrición establece rangos científicos de referencia (ISSN) en lugar de una prescripción calórica cerrada.</p>
+      </div>
+
+      <!-- Fundamentos Científicos del Diseño -->
+      <div class="card" style="margin-top: 1.25rem;">
+        <div class="card-title">¿Por qué 4 días en lugar de 5 y sesiones de 60 minutos en lugar de 120?</div>
+        <div class="grid-2" style="margin-top: 0.6rem;">
+          <div class="card-elevated">
+            <h4 style="color:var(--accent-teal); margin-bottom:0.35rem;">1. Recuperación Sistémica (L-M / Descanso / J-V)</h4>
+            <p style="font-size:0.88rem; margin-bottom:0;">Aunque dispones de lunes a viernes, entrenar 5 días consecutivos sin descanso intermedio tras un periodo sedentario acumula fatiga neuromuscular y articular. El esquema <strong>Upper/Lower de 4 días</strong> permite estimular cada músculo 2 veces por semana (Schoenfeld et al., 2016) con 72 h de recuperación local y el miércoles libre.</p>
+          </div>
+          <div class="card-elevated">
+            <h4 style="color:var(--accent-coral); margin-bottom:0.35rem;">2. Calidad de Estímulo frente a Volumen Basura</h4>
+            <p style="font-size:0.88rem; margin-bottom:0;">Alargar las sesiones hasta 90–120 minutos añadiendo ejercicios redundantes no genera más hipertrofia; solo eleva el cortisol y el daño muscular. Cada sesión concentra los movimientos biomecánicamente más eficaces para lograr alta tensión mecánica en <strong>55–70 minutos</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 2: PLAN SEMANAL Y SESIONES INTERACTIVAS
+         ====================================================================== -->
+    <section id="sec-sesiones" class="section-view">
+      <div class="section-header">
+        <div class="section-kicker">02 · Planificación Semanal y Ejecución</div>
+        <h2 class="section-title">Sesiones de Entrenamiento Interactivas</h2>
+        <p class="section-desc">Selecciona el día de la semana, marca cada serie completada y utiliza el temporizador inferior de descanso (60s–120s) para mantener la densidad óptima de trabajo.</p>
+      </div>
+
+      <!-- Resumen de Volumen Semanal -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">Distribución del Volumen Semanal Directo (Series Efectivas)</div>
+        <div class="grid-4" style="margin-top:0.5rem;">
+          <div class="card-elevated">
+            <div style="font-size:0.75rem; color:var(--accent-coral); font-weight:700;">PRIORIDAD ALTA</div>
+            <div style="font-size:1.1rem; font-weight:800; margin:0.2rem 0;">Glúteos: 12 series</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">Mayor, medio y menor (Lun + Jue)</div>
+          </div>
+          <div class="card-elevated">
+            <div style="font-size:0.75rem; color:var(--accent-coral); font-weight:700;">PRIORIDAD ALTA</div>
+            <div style="font-size:1.1rem; font-weight:800; margin:0.2rem 0;">Cuádriceps: 10 series</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">Sentadillas tempo y zancadas (Lun + Jue)</div>
+          </div>
+          <div class="card-elevated">
+            <div style="font-size:0.75rem; color:var(--accent-coral); font-weight:700;">PRIORIDAD ALTA</div>
+            <div style="font-size:1.1rem; font-weight:800; margin:0.2rem 0;">Isquios / Aduc / Gemelo</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">9 isquios · 6 aduc/abduc · 6 pantorrillas</div>
+          </div>
+          <div class="card-elevated">
+            <div style="font-size:0.75rem; color:var(--accent-teal); font-weight:700;">EQUILIBRIO SUPERIOR</div>
+            <div style="font-size:1.1rem; font-weight:800; margin:0.2rem 0;">Torso y Core: 33 series</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">8 espalda · 6 pecho · 7 hombro · 12 brazos/core</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selector de Días -->
+      <div class="day-selector" id="daySelector"></div>
+
+      <!-- Contenedor Dinámico de la Sesión Seleccionada -->
+      <div id="sessionContainer"></div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 3: GUÍA TÉCNICA Y ANATOMÍA VISUAL
+         ====================================================================== -->
+    <section id="sec-tecnica" class="section-view">
+      <div class="section-header">
+        <div class="section-kicker">03 · Biomecánica y Anatomía Aplicada</div>
+        <h2 class="section-title">Enciclopedia Técnica y Mapas Musculares</h2>
+        <p class="section-desc">Consulta la anatomía implicada, la ejecución paso a paso, la respiración, los errores más frecuentes y las progresiones seguras para cada movimiento en casa.</p>
+      </div>
+
+      <!-- Mapa Anatómico Interactivo Anterior / Posterior -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">Mapa Anatómico de Grupos Musculares Estimulados</div>
+        <p style="font-size:0.88rem;">Los grupos resaltados en <span style="color:var(--accent-coral); font-weight:700;">coral/terracota</span> corresponden al <strong>tren inferior prioritario</strong>; los grupos en <span style="color:var(--accent-teal); font-weight:700;">turquesa</span> corresponden al <strong>tren superior y estabilidad central</strong>.</p>
+        <div class="grid-2" style="align-items:center; margin-top:0.75rem;">
+          <div style="background:#0f1523; border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1rem; text-align:center;">
+            <svg viewBox="0 0 420 290" style="width:100%; max-width:400px; height:auto;" aria-label="Mapa muscular anterior y posterior">
+              <!-- Vista Anterior (Izquierda) -->
+              <text x="105" y="18" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">VISTA ANTERIOR</text>
+              <!-- Cabeza y cuello -->
+              <circle cx="105" cy="40" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+              <rect x="99" y="54" width="12" height="10" fill="#1e293b"/>
+              <!-- Hombros (Deltoides - Teal) -->
+              <ellipse cx="73" cy="76" rx="11" ry="14" fill="#14b8a6" opacity="0.85"/>
+              <ellipse cx="137" cy="76" rx="11" ry="14" fill="#14b8a6" opacity="0.85"/>
+              <!-- Pectorales (Teal) -->
+              <path d="M82 68 Q105 74 105 92 Q86 94 80 82 Z" fill="#0d9488" stroke="#14b8a6" stroke-width="1"/>
+              <path d="M128 68 Q105 74 105 92 Q124 94 130 82 Z" fill="#0d9488" stroke="#14b8a6" stroke-width="1"/>
+              <!-- Abdomen / Core (Teal claro) -->
+              <rect x="91" y="94" width="28" height="44" rx="6" fill="#14b8a6" opacity="0.55" stroke="#14b8a6" stroke-width="1"/>
+              <line x1="105" y1="94" x2="105" y2="138" stroke="#0b0f19" stroke-width="1.5"/>
+              <line x1="91" y1="108" x2="119" y2="108" stroke="#0b0f19" stroke-width="1.5"/>
+              <line x1="91" y1="123" x2="119" y2="123" stroke="#0b0f19" stroke-width="1.5"/>
+              <!-- Brazos / Bíceps (Teal) -->
+              <rect x="61" y="88" width="11" height="36" rx="5" fill="#14b8a6" opacity="0.75"/>
+              <rect x="138" y="88" width="11" height="36" rx="5" fill="#14b8a6" opacity="0.75"/>
+              <rect x="58" y="126" width="9" height="34" rx="4" fill="#1e293b" stroke="#475569"/>
+              <rect x="143" y="126" width="9" height="34" rx="4" fill="#1e293b" stroke="#475569"/>
+              <!-- Cuádriceps (Coral prioritario) -->
+              <path d="M84 142 L102 142 L100 206 L82 204 Z" fill="#f97316" opacity="0.9"/>
+              <path d="M108 142 L126 142 L128 204 L110 206 Z" fill="#f97316" opacity="0.9"/>
+              <!-- Aductores (Coral oscuro) -->
+              <polygon points="102,144 105,175 100,192" fill="#ea580c"/>
+              <polygon points="108,144 105,175 110,192" fill="#ea580c"/>
+              <!-- Tibiales / Pierna baja -->
+              <rect x="84" y="212" width="14" height="54" rx="5" fill="#334155"/>
+              <rect x="112" y="212" width="14" height="54" rx="5" fill="#334155"/>
+
+              <!-- Línea divisoria -->
+              <line x1="210" y1="20" x2="210" y2="275" stroke="#334155" stroke-dasharray="4 4"/>
+
+              <!-- Vista Posterior (Derecha) -->
+              <text x="315" y="18" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">VISTA POSTERIOR</text>
+              <circle cx="315" cy="40" r="14" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+              <rect x="309" y="54" width="12" height="10" fill="#1e293b"/>
+              <!-- Trapecio y Dorsales (Teal) -->
+              <polygon points="292,66 338,66 328,118 302,118" fill="#0d9488" stroke="#14b8a6" stroke-width="1"/>
+              <!-- Deltoides post y Tríceps (Teal) -->
+              <ellipse cx="283" cy="76" rx="10" ry="13" fill="#14b8a6" opacity="0.85"/>
+              <ellipse cx="347" cy="76" rx="10" ry="13" fill="#14b8a6" opacity="0.85"/>
+              <rect x="272" y="89" width="10" height="35" rx="5" fill="#14b8a6" opacity="0.75"/>
+              <rect x="348" y="89" width="10" height="35" rx="5" fill="#14b8a6" opacity="0.75"/>
+              <!-- Glúteo Mayor y Medio (Coral brillante - Máxima prioridad) -->
+              <ellipse cx="301" cy="140" rx="16" ry="18" fill="#f97316" stroke="#fdba74" stroke-width="1.2"/>
+              <ellipse cx="329" cy="140" rx="16" ry="18" fill="#f97316" stroke="#fdba74" stroke-width="1.2"/>
+              <!-- Isquiotibiales (Coral) -->
+              <rect x="288" y="160" width="18" height="46" rx="6" fill="#ea580c" opacity="0.92"/>
+              <rect x="324" y="160" width="18" height="46" rx="6" fill="#ea580c" opacity="0.92"/>
+              <!-- Pantorrillas / Gastrocnemio y Sóleo (Coral suave) -->
+              <ellipse cx="297" cy="232" rx="9" ry="20" fill="#fb923c" opacity="0.85"/>
+              <ellipse cx="333" cy="232" rx="9" ry="20" fill="#fb923c" opacity="0.85"/>
+            </svg>
+          </div>
+          <div>
+            <div class="card-elevated" style="margin-bottom:0.75rem; border-left:3px solid var(--accent-coral);">
+              <h4 style="color:var(--accent-coral); margin-bottom:0.25rem;">Tren Inferior Prioritario (Lunes y Jueves)</h4>
+              <p style="font-size:0.86rem; margin-bottom:0;"><strong>Glúteo mayor y medio:</strong> Puente unilateral, Hip Thrust en sofá, abducción lateral.<br><strong>Cuádriceps:</strong> Sentadilla tempo con pausa (3-2-1-0), zancada estática y reversa.<br><strong>Isquiotibiales y Aductores:</strong> Deslizamiento de talones en suelo, peso muerto rumano unilateral asistido, sentadilla sumo y aducción lateral.<br><strong>Pantorrillas:</strong> Elevación unilateral de pie (gastrocnemio) y sentada con mochila (sóleo).</p>
+            </div>
+            <div class="card-elevated" style="border-left:3px solid var(--accent-teal);">
+              <h4 style="color:var(--accent-teal); margin-bottom:0.25rem;">Tren Superior y Core (Martes y Viernes)</h4>
+              <p style="font-size:0.86rem; margin-bottom:0;"><strong>Espalda sin barra:</strong> Deslizamiento prone en suelo con toalla (dorsal ancho y romboides) y remo unilateral con mochila.<br><strong>Empuje adaptado:</strong> Flexiones inclinadas en mesa/encimera, flexiones en rodillas excéntricas (4s) y press pike.<br><strong>Hombros, brazos y core:</strong> Elevaciones laterales, pájaros posteriores, curl con mochila, extensiones inclinadas, plancha RKC y dead bug.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ruta Especial Progresiva hacia la Sentadilla Búlgara -->
+      <div class="callout" style="margin-bottom: 1.5rem;">
+        <div class="callout-title">Protocolo Específico: Alternativa y Progresión hacia la Sentadilla Búlgara</div>
+        <p style="font-size:0.88rem; margin-bottom:0.4rem;">Dado que actualmente la sentadilla búlgara te resulta difícil (por demanda de equilibrio unilateral y movilidad de cadera), <strong>no se impone de entrada</strong>. En su lugar seguimos esta escalera de 4 fases:</p>
+        <div class="grid-4" style="margin-top:0.5rem;">
+          <div class="card-elevated"><strong>Fase 1 (Sem 1–3):</strong><br><span style="font-size:0.82rem; color:var(--text-secondary);">Zancada Estática con ambos pies en el suelo y apoyo ligero de dedos en pared.</span></div>
+          <div class="card-elevated"><strong>Fase 2 (Sem 4–6):</strong><br><span style="font-size:0.82rem; color:var(--text-secondary);">Zancada Estática libre (sin apoyo en pared) alcanzando 3×15 reps con RIR 2.</span></div>
+          <div class="card-elevated"><strong>Fase 3 (Sem 7–9):</strong><br><span style="font-size:0.82rem; color:var(--text-secondary);">Pie trasero elevado sobre un libro grueso (5–8 cm) para adaptar el equilibrio.</span></div>
+          <div class="card-elevated"><strong>Fase 4 (Sem 10+):</strong><br><span style="font-size:0.82rem; color:var(--text-secondary);">Transición opcional a Sentadilla Búlgara en sofá bajo cuando exista control total.</span></div>
+        </div>
+      </div>
+
+      <!-- Filtros de búsqueda de ejercicios -->
+      <div class="filter-bar">
+        <input type="text" id="exerciseSearch" class="search-input" placeholder="Buscar ejercicio o músculo (ej. glúteo, mochila, flexiones, isquiotibiales)...">
+        <button class="btn btn-teal filter-cat active" data-cat="all">Todos (10 fichas)</button>
+        <button class="btn filter-cat" data-cat="inferior">Tren Inferior</button>
+        <button class="btn filter-cat" data-cat="superior">Tren Superior y Core</button>
+      </div>
+
+      <!-- Contenedor de Fichas Técnicas con SVG -->
+      <div id="exerciseListContainer"></div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 4: INTENSIDAD, AUTORREGULACIÓN Y PROGRESIÓN
+         ====================================================================== -->
+    <section id="sec-progresion" class="section-view">
+      <div class="section-header">
+        <div class="section-kicker">04 · Autorregulación y Sobrecarga Progresiva</div>
+        <h2 class="section-title">Intensidad (RIR / RPE) y Sistema de Progresión</h2>
+        <p class="section-desc">Aprende a gestionar la proximidad al fallo muscular sin comprometer la técnica y simula cómo introducir la mochila lastrada según tu rendimiento real.</p>
+      </div>
+
+      <!-- Calculadora Interactiva de RIR / RPE -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">Simulador Interactivo de RIR (Repeticiones en Reserva) y RPE</div>
+        <p style="font-size:0.88rem;">Desliza el control para comprender qué nivel de esfuerzo debes aplicar según el tipo de ejercicio del programa:</p>
+        <div style="background:var(--bg-elevated); padding:1.15rem; border-radius:var(--radius-md); margin-top:0.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <span style="font-weight:700; font-size:1.05rem;" id="rirHeadline">RIR 2 · RPE 8 (Zona Óptima Multiarticular)</span>
+            <span class="badge badge-coral" id="rirTag">Recomendado en Sentadillas, Zancadas y Flexiones</span>
+          </div>
+          <input type="range" min="0" max="4" value="2" id="rirSlider" class="range-slider">
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+            <span>RIR 0 (Fallo)</span>
+            <span>RIR 1</span>
+            <span>RIR 2</span>
+            <span>RIR 3</span>
+            <span>RIR 4 (Calentamiento)</span>
+          </div>
+          <p id="rirExplanation" style="margin-top:0.85rem; margin-bottom:0; font-size:0.9rem; color:var(--text-primary);"></p>
+        </div>
+      </div>
+
+      <!-- Glosario Práctico de 10 Conceptos Clave -->
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">Los 10 Pilares Técnicos del Entrenamiento</div>
+        <div class="grid-2" style="margin-top:0.75rem;">
+          <div class="card-elevated">
+            <h4>1. Fallo Muscular vs. 2. Fallo Técnico</h4>
+            <p style="font-size:0.85rem; margin-bottom:0;">El <strong>fallo muscular</strong> ocurre cuando es físicamente imposible completar otra repetición. El <strong>fallo técnico</strong> ocurre antes: cuando la postura se degrada (ej. rodillas hacia adentro en sentadilla o tirón lumbar en remo). <strong>Detén siempre la serie en el fallo técnico.</strong></p>
+          </div>
+          <div class="card-elevated">
+            <h4>3. RIR y 4. RPE en la Práctica</h4>
+            <p style="font-size:0.85rem; margin-bottom:0;">Si prescribimos <code>3×12 con RIR 2</code> en Zancada Estática, detente en la repetición 12 sintiendo que podrías hacer 2 más con técnica perfecta. En ejercicios analíticos seguros (abducciones, gemelos, elevaciones laterales) puedes acercarte a <strong>RIR 0–1</strong> en la última serie.</p>
+          </div>
+          <div class="card-elevated">
+            <h4>5. Sobrecarga Progresiva en Casa</h4>
+            <p style="font-size:0.85rem; margin-bottom:0;">En ausencia de discos olímpicos, progresamos en 4 escalones: (1) sumar repeticiones dentro del rango, (2) ralentizar el tempo y pausar abajo, (3) pasar a variantes unilaterales, y (4) añadir libros/botellas en una mochila bien ajustada.</p>
+          </div>
+          <div class="card-elevated">
+            <h4>6. Volumen, 7. Frecuencia, 8. Tempo y 9. Descanso</h4>
+            <p style="font-size:0.85rem; margin-bottom:0;"><strong>Tempo 3-2-1-0:</strong> 3s bajada, 2s pausa abajo (elimina rebote elástico), 1s subida. <strong>Descansos (60–120s):</strong> Resintetizan fosfocreatina para mantener la tensión mecánica sin convertir la sesión en cardio.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulador de Doble Progresión y Mochila Lastrada -->
+      <div class="card">
+        <div class="card-title">Ejemplo Realista de Progresión (Sentadilla Tempo con Pausa — 6 Semanas)</div>
+        <p style="font-size:0.88rem;">La progresión nunca es arbitraria por calendario: solo añades peso en la mochila cuando alcanzas el techo superior del rango de repeticiones (20 reps) con RIR 1–2 y técnica impecable.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Semana</th>
+                <th>Carga / Variante</th>
+                <th>Series × Reps Logradas</th>
+                <th>RIR Real</th>
+                <th>Decisión Técnica para la Próxima Sesión</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Semana 1</strong></td>
+                <td>Peso corporal (Tempo 3-2-1-0)</td>
+                <td>3 × 14, 13, 12</td>
+                <td>RIR 2</td>
+                <td>Mantener peso corporal; buscar +1–2 reps por serie.</td>
+              </tr>
+              <tr>
+                <td><strong>Semana 2</strong></td>
+                <td>Peso corporal (Tempo 3-2-1-0)</td>
+                <td>3 × 17, 16, 15</td>
+                <td>RIR 2</td>
+                <td>Adaptación neuromuscular positiva; seguir subiendo repeticiones.</td>
+              </tr>
+              <tr>
+                <td><strong>Semana 3</strong></td>
+                <td>Peso corporal (Tempo 3-2-1-0)</td>
+                <td>3 × 20, 20, 19</td>
+                <td>RIR 1–2</td>
+                <td><strong>Techo alcanzado.</strong> Preparar mochila con +3 kg de libros envueltos en toalla.</td>
+              </tr>
+              <tr>
+                <td><strong>Semana 4</strong></td>
+                <td>Mochila +3 kg (abrazada o espalda)</td>
+                <td>3 × 14, 13, 12</td>
+                <td>RIR 2</td>
+                <td>La carga externa devuelve las reps al inicio del rango; consolidar postura.</td>
+              </tr>
+              <tr>
+                <td><strong>Semana 6</strong></td>
+                <td>Mochila +3 kg (Tempo 3-2-1-0)</td>
+                <td>3 × 20, 19, 18</td>
+                <td>RIR 1</td>
+                <td>Estímulo dominado; incrementar lastre de la mochila a +5 kg en Semana 7.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout coral" style="margin-bottom:0;">
+          <div class="callout-title">Criterio de Descarga (Deload) y Estancamiento</div>
+          <p style="font-size:0.86rem; margin-bottom:0;">Si durante 2 semanas seguidas no logras sumar repeticiones ni mejorar el control técnico, o notas fatiga acumulada, rigidez articular persistente o insomnio, aplica una <strong>semana de descarga</strong>: mantén los ejercicios y cargas pero reduce las series a la mitad (de 3 a 2) deteniéndote en RIR 3–4.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 5: BITÁCORA INTERACTIVA DE ENTRENAMIENTO
+         ====================================================================== -->
+    <section id="sec-bitacora" class="section-view">
+      <div class="section-header">
+        <div class="section-kicker">05 · Registro y Seguimiento Objetivo</div>
+        <h2 class="section-title">Bitácora Personal de Rendimiento</h2>
+        <p class="section-desc">Registra tus series, repeticiones, carga de mochila y sensaciones. Tus registros se guardan automáticamente en tu navegador.</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">Añadir Registro de Sesión</div>
+        <form id="logForm" class="grid-4" style="align-items:end; margin-top:0.5rem;">
+          <div>
+            <label style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.25rem;">Fecha / Semana</label>
+            <input type="text" id="logDate" class="form-control" placeholder="Ej. Sem 1 · Lunes" required>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.25rem;">Ejercicio</label>
+            <input type="text" id="logExercise" class="form-control" placeholder="Ej. Puente Glúteo Unilateral" required>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.25rem;">Carga / Variante</label>
+            <input type="text" id="logLoad" class="form-control" placeholder="Ej. Peso corporal / +3 kg" required>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.78rem; color:var(--text-secondary); margin-bottom:0.25rem;">Series × Reps y RIR</label>
+            <input type="text" id="logResult" class="form-control" placeholder="Ej. 12, 11, 10 (RIR 2)" required>
+          </div>
+          <div style="grid-column: 1 / -1; display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:0.35rem;">
+            <button type="submit" class="btn btn-teal">Guardar Registro</button>
+            <button type="button" id="exportLogsBtn" class="btn">Copiar Resumen para Notas</button>
+            <button type="button" id="resetLogsBtn" class="btn" style="color:var(--accent-coral);">Restaurar Ejemplo</button>
+          </div>
+        </form>
+        <div id="logFeedback" style="font-size:0.82rem; color:var(--accent-teal); margin-top:0.5rem; display:none;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Historial de Entrenamientos Registrados</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha / Semana</th>
+                <th>Ejercicio</th>
+                <th>Carga / Variante</th>
+                <th>Series × Reps y RIR</th>
+                <th style="width:70px;">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody"></tbody>
+          </table>
+        </div>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0;"><strong>Seguimiento antropométrico recomendado:</strong> Pésate en ayunas 1–2 veces por semana (promediando el dato) y mide perímetros de cadera/glúteo, muslo medio, cintura y brazo una vez al mes.</p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 6: NUTRICIÓN Y DESCANSO
+         ====================================================================== -->
+    <section id="sec-nutricion" class="section-view">
+      <div class="section-header">
+        <div class="section-kicker">06 · Soporte Energético y Recuperación</div>
+        <h2 class="section-title">Nutrición para Hipertrofia y Higiene del Sueño</h2>
+        <p class="section-desc">Sin energía ni aminoácidos suficientes, el estímulo del entrenamiento no puede convertirse en nuevo tejido muscular. Estas pautas educativas se basan en consensos de la ISSN.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <div class="badge badge-coral" style="margin-bottom:0.5rem;">Superávit Controlado</div>
+          <h3 style="font-size:1.1rem; margin-bottom:0.4rem;">+250 a +350 kcal / día</h3>
+          <p style="font-size:0.88rem;">Para subir desde tus <strong>45 kg actuales</strong> ganando masa muscular y minimizando grasa, busca un incremento ponderal gradual de <strong>0,25 a 0,5 kg al mes</strong> (0,5–1% de tu peso mensual). Añade una colación nutritiva extra al día y ajusta según la tendencia de la báscula cada 2 semanas.</p>
+        </div>
+        <div class="card">
+          <div class="badge badge-teal" style="margin-bottom:0.5rem;">Proteína Diaria</div>
+          <h3 style="font-size:1.1rem; margin-bottom:0.4rem;">72 – 99 g / día (1,6–2,2 g/kg)</h3>
+          <p style="font-size:0.88rem;">Distribuye la proteína en <strong>3 o 4 comidas de 20–30 g</strong> para maximizar la síntesis proteica muscular. Fuentes prácticas: huevos enteros, pechuga de pollo/pavo, pescado, yogur griego natural, queso fresco, leche, tofu y combinaciones de legumbres con arroz o maíz.</p>
+        </div>
+        <div class="card">
+          <div class="badge badge-slate" style="margin-bottom:0.5rem;">Carbohidratos, Grasas y Agua</div>
+          <h3 style="font-size:1.1rem; margin-bottom:0.4rem;">Combustible y Hormonas</h3>
+          <p style="font-size:0.88rem;"><strong>Carbohidratos (3–5 g/kg):</strong> Avena, arroz, patata, pasta, pan integral y fruta para sostener series largas de pierna.<br><strong>Grasas (0,8–1,2 g/kg):</strong> Aceite de oliva, aguacate, frutos secos y yema de huevo.<br><strong>Agua:</strong> 1,5–2 L diarios totales.</p>
+        </div>
+      </div>
+
+      <!-- Sueño y Protocolo de Mala Noche -->
+      <div class="card">
+        <div class="card-title">Sueño, Recuperación y Protocolo ante Descanso Insuficiente</div>
+        <div class="grid-2" style="margin-top:0.65rem;">
+          <div class="card-elevated">
+            <h4 style="color:var(--accent-teal); margin-bottom:0.35rem;">7 a 9 Horas de Sueño Nocturno</h4>
+            <p style="font-size:0.86rem; margin-bottom:0;">Durante el sueño profundo se libera hormona de crecimiento y se repara el daño miofibrilar generado al entrenar. Dormir menos de 6 horas de forma crónica eleva el cortisol y frena la ganancia muscular. Mantén horarios fijos y evita pantallas brillantes o cafeína 6 horas antes de acostarte.</p>
+          </div>
+          <div class="card-elevated">
+            <h4 style="color:var(--accent-coral); margin-bottom:0.35rem;">¿Qué hacer tras una mala noche (&lt; 6 horas)?</h4>
+            <p style="font-size:0.86rem; margin-bottom:0;">No canceles automáticamente la sesión, pero <strong>autorregula la carga</strong>: realiza el calentamiento completo; si te sientes bien, entrena dejando 1 repetición extra en reserva (RIR 3 en lugar de RIR 2) y elimina la última serie de los ejercicios accesorios para no exceder tu capacidad de recuperación.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 7: AUDITORÍA CRÍTICA Y REFERENCIAS CIENTÍFICAS
+         ====================================================================== -->
+    <section id="sec-auditoria" class="section-view">
+      <div class="section-header">
+        <div class="section-kicker">07 · Control de Calidad y Evidencia</div>
+        <h2 class="section-title">Auditoría de Optimización y Referencias Científicas</h2>
+        <p class="section-desc">Resumen de las correcciones aplicadas tras someter el diseño preliminar a una autoevaluación crítica simulada bajo 14 criterios técnicos de programación.</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="card-title">Correcciones Aplicadas en la Fase de Optimización (Etapa A → Etapa B)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterio Evaluado</th>
+                <th>Deficiencia Detectada en Borrador Inicial</th>
+                <th>Optimización Aplicada en el Programa Final</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Frecuencia y Duración</strong></td>
+                <td>Utilizaba los 5 días disponibles (L–V) y sesiones de 85 min para llenar toda la disponibilidad horaria.</td>
+                <td>Optimizado a <strong>4 días (L, M, J, V)</strong> y <strong>55–70 min</strong> por sesión, evitando fatiga acumulada sin descanso intermedio.</td>
+              </tr>
+              <tr>
+                <td><strong>Sentadilla Búlgara</strong></td>
+                <td>Incluida desde la Semana 1 como ejercicio base de cuádriceps/glúteo.</td>
+                <td>Sustituida por <strong>Zancada Estática</strong> con apoyo opcional en pared y ruta progresiva de 4 fases.</td>
+              </tr>
+              <tr>
+                <td><strong>Empuje Tren Superior</strong></td>
+                <td>Prescribía 3×10 flexiones en rodillas, inviables dada tu marca máxima actual de 3–4 repeticiones.</td>
+                <td>Priorizadas las <strong>Flexiones Inclinadas</strong> (8–12 reps) para acumular volumen efectivo + 2 series cortas excéntricas en rodillas.</td>
+              </tr>
+              <tr>
+                <td><strong>Tracción de Espalda</strong></td>
+                <td>Sugería remo invertido bajo mesa, riesgoso por estabilidad variable del mobiliario doméstico.</td>
+                <td>Reemplazado por <strong>Deslizamiento Prone en suelo con toalla</strong> y <strong>Remo Unilateral con Mochila</strong>, 100% seguros.</td>
+              </tr>
+              <tr>
+                <td><strong>Estímulo en Piernas</strong></td>
+                <td>Sentadillas libres simples habrían sido insuficientes frente a tu marca base de 25–30 repeticiones.</td>
+                <td>Incorporado <strong>Tempo 3-2-1-0 con pausa de 2 s</strong>, puente unilateral y transición temprana a mochila lastrada.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Referencias Científicas Verificables</div>
+        <ol style="font-size:0.86rem; margin-top:0.5rem;">
+          <li><strong>American College of Sports Medicine (ACSM). (2009).</strong> Progression models in resistance training for healthy adults. <em>Medicine &amp; Science in Sports &amp; Exercise</em>, 41(3), 687–708.</li>
+          <li><strong>Baz-Valle, E., Balsalobre-Fernández, C., Alix-Fages, C., &amp; Santos-Concejero, J. (2022).</strong> A systematic review of the effects of different resistance training volumes on muscle hypertrophy. <em>Journal of Human Kinetics</em>, 81, 199–210.</li>
+          <li><strong>Grgic, J., Schoenfeld, B. J., Skrepnik, M., Davies, T. B., &amp; Mikulic, P. (2018).</strong> Effects of rest interval duration in resistance training on measures of muscular strength. <em>Sports Medicine</em>, 48(1), 137–151.</li>
+          <li><strong>Jäger, R., Kerksick, C. M., Campbell, B. I., et al. (2017).</strong> International Society of Sports Nutrition Position Stand: Protein and exercise. <em>Journal of the International Society of Sports Nutrition</em>, 14, 20.</li>
+          <li><strong>Lopez, P., Radaelli, R., Taaffe, D. R., et al. (2021).</strong> Resistance training load effects on muscle hypertrophy and strength gain: Systematic review and network meta-analysis. <em>Medicine &amp; Science in Sports &amp; Exercise</em>, 53(6), 1206–1216.</li>
+          <li><strong>Morton, R. W., Murphy, K. T., McKellar, S. R., et al. (2018).</strong> A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength. <em>British Journal of Sports Medicine</em>, 52(6), 376–384.</li>
+          <li><strong>Schoenfeld, B. J. (2010).</strong> The mechanisms of muscle hypertrophy and their application to resistance training. <em>Journal of Strength and Conditioning Research</em>, 24(10), 2857–2872.</li>
+          <li><strong>Schoenfeld, B. J., Ogborn, D., &amp; Krieger, J. W. (2016).</strong> Effects of resistance training frequency on measures of muscle hypertrophy. <em>Sports Medicine</em>, 46(11), 1689–1697.</li>
+          <li><strong>Schoenfeld, B. J., Grgic, J., Ogborn, D., &amp; Krieger, J. W. (2017).</strong> Strength and hypertrophy adaptations between low- vs. high-load resistance training. <em>Journal of Strength and Conditioning Research</em>, 31(12), 3508–3523.</li>
+          <li><strong>Slater, G. J., Dieter, B. P., Marsh, D. J., et al. (2019).</strong> Is an energy surplus required to maximize skeletal muscle hypertrophy associated with resistance training. <em>Frontiers in Nutrition</em>, 6, 131.</li>
+          <li><strong>Watson, N. F., Badr, M. S., Belenky, G., et al. (2015).</strong> Recommended amount of sleep for a healthy adult: A joint consensus statement. <em>Sleep</em>, 38(6), 843–844.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- TEMPORIZADOR FLOTANTE DE DESCANSO ENTRE SERIES -->
+<div class="rest-timer-bar" aria-label="Temporizador de descanso entre series">
+  <div style="display:flex; flex-direction:column;">
+    <span style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:700;">Descanso</span>
+    <span class="timer-display" id="timerDisplay">01:30</span>
+  </div>
+  <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+    <button class="btn" onclick="startTimer(60)">60s</button>
+    <button class="btn" onclick="startTimer(90)">90s</button>
+    <button class="btn" onclick="startTimer(120)">120s</button>
+    <button class="btn btn-coral" id="timerStopBtn" onclick="stopTimer()">Parar</button>
+  </div>
+</div>
+
+<script>
+  /* ==========================================================================
+     DATOS ESTRUCTURADOS DEL PROGRAMA
+     ========================================================================== */
+  const SECTIONS = [
+    { id: 'sec-perfil', label: 'Resumen y Perfil', short: 'Perfil', icon: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 6.5-4 8-4s6.5 0 8 4"/>' },
+    { id: 'sec-sesiones', label: 'Plan Semanal & Sesiones', short: 'Sesiones', icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>' },
+    { id: 'sec-tecnica', label: 'Guía Técnica & Anatomía', short: 'Técnica', icon: '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>' },
+    { id: 'sec-progresion', label: 'Intensidad y Progresión', short: 'Progresión', icon: '<path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/>' },
+    { id: 'sec-bitacora', label: 'Bitácora Interactiva', short: 'Bitácora', icon: '<path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>' },
+    { id: 'sec-nutricion', label: 'Nutrición y Descanso', short: 'Nutrición', icon: '<path d="M12 21a9 9 0 100-18 9 9 0 000 18z"/><path d="M12 7v5l3 3"/>' },
+    { id: 'sec-auditoria', label: 'Auditoría y Ciencia', short: 'Ciencia', icon: '<path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>' }
+  ];
+
+  const SESSIONS_DATA = [
+    {
+      id: 'lunes',
+      day: 'Lunes',
+      tag: 'Prioridad 1',
+      title: 'Sesión A — Tren Inferior I (Glúteo Mayor, Cuádriceps y Aductores)',
+      duration: '60 – 70 minutos',
+      objective: 'Maximizar tensión mecánica en glúteo mayor, cuádriceps y aductores mediante tiempos controlados y pausas isométricas.',
+      warmup: '3 min movilidad articular (círculos de cadera, rodilla y tobillo) + 10 repeticiones gato-camello + 2 series de aproximación: 10 sentadillas libres suaves (45s descanso) y 10 puentes de glúteos con pausa de 2s arriba (60s descanso).',
+      exercises: [
+        { name: 'Puente de Glúteos Unilateral', sets: 3, reps: '10–15 / pierna', rir: '1–2', rest: 90, tempo: '2-2-1-0', cue: 'Pausa 2s arriba apretando glúteo sin arquear zona lumbar. Si falta fuerza, usa apoyo ligero del otro talón.' },
+        { name: 'Sentadilla Tempo con Pausa', sets: 3, reps: '12–20', rir: '1–2', rest: 120, tempo: '3-2-1-0', cue: 'Baja en 3s, mantén 2s abajo sin rebotar. Añade mochila con libros al superar 20 reps.' },
+        { name: 'Zancada Estática (Split Squat)', sets: 3, reps: '10–15 / pierna', rir: '2', rest: 90, tempo: '3-1-1-0', cue: 'Alternativa estable a la búlgara. Ambos pies en el suelo; apoya yema de dedos en pared si necesitas equilibrio.' },
+        { name: 'Sentadilla Sumo con Pausa', sets: 3, reps: '15–20', rir: '1–2', rest: 90, tempo: '3-1-1-0', cue: 'Pies 1,5× ancho de hombros, puntas 35–45° afuera; proyecta rodillas hacia las puntas.' },
+        { name: 'Abducción de Cadera Lateral Tumbada', sets: 3, reps: '15–22 / pierna', rir: '1', rest: 60, tempo: '2-1-1-1', cue: 'Cuerpo alineado, talón ligeramente más alto que la punta del pie para aislar glúteo medio.' },
+        { name: 'Elevación de Talones Unilateral de Pie', sets: 3, reps: '12–18 / pierna', rir: '1', rest: 60, tempo: '2-2-1-1', cue: 'Sobre libro grueso o escalón; pausa 2s abajo para eliminar rebote del tendón de Aquiles.' }
+      ]
+    },
+    {
+      id: 'martes',
+      day: 'Martes',
+      tag: 'Torso A',
+      title: 'Sesión B — Tren Superior I (Empuje Horizontal, Espalda y Core)',
+      duration: '50 – 60 minutos',
+      objective: 'Desarrollar fuerza e hipertrofia en pectorales, deltoides, tríceps y espalda alta adaptando la palanca a tu nivel actual.',
+      warmup: '12 rotaciones de hombros + 10 retracciones escapulares en cuadrupedia + 10 extensiones torácicas en suelo + 2 series de 5 flexiones inclinadas en mesa o pared (60s descanso).',
+      exercises: [
+        { name: 'Flexiones Inclinadas en Superficie Estable', sets: 3, reps: '8–12', rir: '2', rest: 120, tempo: '3-1-1-0', cue: 'Manos en mesa firme o encimera; codos a 45° del torso. Baja la altura cuando superes 12 reps limpias.' },
+        { name: 'Deslizamiento Prone en Suelo (Towel Pull)', sets: 4, reps: '10–15', rir: '1–2', rest: 90, tempo: '2-2-1-0', cue: 'Boca abajo con toalla bajo el pecho sobre piso liso; tracciona codos hacia la cadera pausando 2s.' },
+        { name: 'Flexiones en Rodillas Excéntricas', sets: 2, reps: '4–8', rir: '1–2', rest: 120, tempo: '4-0-1-0', cue: 'Aprovecha tu marca base (3–4 reps) ralentizando el descenso a 4s completos.' },
+        { name: 'Remo Unilateral Inclinado con Mochila', sets: 3, reps: '12–15 / brazo', rir: '1–2', rest: 90, tempo: '2-1-1-1', cue: 'Una mano apoyada en silla estable, espalda neutra; lleva el asa de la mochila hacia tu cadera.' },
+        { name: 'Elevaciones Laterales con Botellas / Mochila', sets: 3, reps: '15–20', rir: '1', rest: 60, tempo: '2-1-1-0', cue: 'Usa botellas de agua (1,5–2 L); eleva hasta la altura de los hombros sin encoger trapecios.' },
+        { name: 'Plancha Abdominal RKC en Antebrazos', sets: 3, reps: '25–40 seg', rir: '2', rest: 60, tempo: 'Isométrico', cue: 'Contrae glúteos y abdomen con fuerza acercando isométricamente codos hacia los pies.' }
+      ]
+    },
+    {
+      id: 'miercoles',
+      day: 'Miércoles',
+      tag: 'Recuperación',
+      title: 'Descanso Activo y Recuperación Sistémica',
+      duration: '20 – 30 minutos (Opcional)',
+      objective: 'Favorecer el flujo sanguíneo, disipar fatiga neuromuscular del primer bloque y optimizar la síntesis proteica.',
+      warmup: 'Caminata suave al aire libre (20–30 minutos a ritmo conversacional) + 5 minutos de movilidad suave de cadera y columna torácica.',
+      exercises: []
+    },
+    {
+      id: 'jueves',
+      day: 'Jueves',
+      tag: 'Prioridad 2',
+      title: 'Sesión C — Tren Inferior II (Isquiotibiales, Glúteos y Pantorrillas)',
+      duration: '60 – 70 minutos',
+      objective: 'Priorizar isquiotibiales (flexión de rodilla y bisagra de cadera), glúteo mayor en estiramiento y aductores.',
+      warmup: '10 balanceos suaves de pierna adelante-atrás + 10 bisagras de cadera sin peso (Buenos Días) + 2 series de 8 puentes de glúteos bilaterales con pausa (60s descanso).',
+      exercises: [
+        { name: 'Deslizamiento de Talones en Suelo (Hamstring Curl)', sets: 3, reps: '8–12', rir: '1–2', rest: 120, tempo: '3-0-1-0', cue: 'Boca arriba con calcetines o toalla bajo talones; mantén cadera elevada al extender y recoger.' },
+        { name: 'Hip Thrust Espalda Apoyada en Sofá/Cama', sets: 3, reps: '12–18', rir: '1–2', rest: 90, tempo: '2-2-1-0', cue: 'Apoya borde inferior de escápulas en superficie firme; empuja con talones y pausa 2s arriba.' },
+        { name: 'Peso Muerto Rumano Unilateral Asistido', sets: 3, reps: '10–14 / pierna', rir: '2', rest: 90, tempo: '3-1-1-0', cue: 'Apoya suavemente una mano en pared; lleva cadera atrás con espalda recta hasta estirar isquio.' },
+        { name: 'Zancada Reversa Alterna (Reverse Lunge)', sets: 3, reps: '10–14 / pierna', rir: '2', rest: 90, tempo: '2-1-1-0', cue: 'Paso controlado hacia atrás; protege la rodilla delantera y empuja con el talón frontal.' },
+        { name: 'Aducción de Cadera Lateral en Suelo', sets: 3, reps: '12–16 / pierna', rir: '1–2', rest: 60, tempo: '2-1-1-0', cue: 'De lado, pierna superior flexionada por delante; eleva la pierna inferior extendida hacia el techo.' },
+        { name: 'Elevación de Talones Sentada con Mochila', sets: 3, reps: '15–20', rir: '1', rest: 60, tempo: '2-2-1-1', cue: 'Sentada en silla con mochila cargada sobre los muslos cerca de rodillas; enfoca el sóleo.' }
+      ]
+    },
+    {
+      id: 'viernes',
+      day: 'Viernes',
+      tag: 'Torso B',
+      title: 'Sesión D — Tren Superior II (Espalda, Hombros, Brazos y Core)',
+      duration: '50 – 60 minutos',
+      objective: 'Completar el volumen semanal de espalda, deltoides medio/posterior, tríceps, bíceps y estabilidad anti-extensión.',
+      warmup: '12 dislocaciones de hombro con palo de escoba o toalla + 10 elevaciones Y-T-W en suelo + 1 serie de 8 flexiones inclinadas + 1 serie de 10 remos con mochila ligera.',
+      exercises: [
+        { name: 'Remo Unilateral Inclinado con Mochila', sets: 4, reps: '10–14 / brazo', rir: '1–2', rest: 90, tempo: '2-1-1-1', cue: 'Aumenta ligeramente el lastre de la mochila respecto al martes manteniendo espalda plana.' },
+        { name: 'Press Pike Inclinado (Cadera Alta)', sets: 3, reps: '8–12', rir: '2', rest: 90, tempo: '3-1-1-0', cue: 'Forma una "V" invertida; baja la coronilla hacia un punto delante de las manos.' },
+        { name: 'Extensión de Tríceps en Superficie Inclinada', sets: 3, reps: '10–15', rir: '1–2', rest: 75, tempo: '3-1-1-0', cue: 'Manos en mesa a la altura del pecho; flexiona solo codos bajando la frente hacia las manos.' },
+        { name: 'Curl de Bíceps con Mochila', sets: 3, reps: '12–16', rir: '1–2', rest: 75, tempo: '2-1-1-0', cue: 'Sujeta asas laterales o correas; codos pegados al costado sin balancear el tronco.' },
+        { name: 'Pájaros Inclinada (Deltoides Posterior)', sets: 3, reps: '15–20', rir: '1', rest: 60, tempo: '2-1-1-1', cue: 'Torso inclinado 45–60°, abre brazos en cruz con botellas ligeras juntando escápulas.' },
+        { name: 'Bicho Muerto (Dead Bug) Controlado', sets: 3, reps: '8–12 / lado', rir: '2', rest: 60, tempo: '3-1-1-0', cue: 'Zona lumbar completamente pegada al suelo al extender brazo y pierna opuesta.' }
+      ]
+    },
+    {
+      id: 'finde',
+      day: 'Sáb / Dom',
+      tag: 'Descanso Total',
+      title: 'Fin de Semana — Supercompensación y Nutrición',
+      duration: 'Descanso Completo',
+      objective: 'Consolidar las adaptaciones estructurales de la semana, asegurar el superávit calórico y dormir 7–9 horas.',
+      warmup: 'Sin entrenamiento estructurado. Prioriza hidratación, comidas completas con 72–99 g de proteína diaria y descanso reparador.',
+      exercises: []
+    }
+  ];
+
+  const EXERCISES_ENCYCLOPEDIA = [
+    {
+      cat: 'inferior',
+      title: '1. Puente de Glúteos Unilateral (Single-Leg Glute Bridge)',
+      muscles: 'Glúteo mayor (principal), isquiotibiales y estabilizadores pélvicos',
+      setup: 'Boca arriba sobre colchoneta. Un pie apoyado firme a 25–30 cm del glúteo; la otra pierna flexionada al pecho o alineada con el muslo de apoyo.',
+      execution: 'Empuja el suelo con el talón elevando la cadera hasta alinear rodilla, cadera y hombro. Pausa 2 segundos arriba apretando el glúteo y desciende en 2 segundos.',
+      breathing: 'Inhala abajo antes de iniciar el empuje; exhala al alcanzar la máxima extensión de cadera.',
+      errors: 'Arquear la espalda baja o dejar caer un lado de la pelvis. Corrección: mantén costillas cerradas hacia la pelvis y caderas niveladas.',
+      progression: 'Si aún no alcanzas 10 reps por pierna, usa puente bilateral con pausa de 3s arriba. Cuando superes 15 reps, apoya una mochila cargada sobre la cadera.',
+      svg: `<svg viewBox="0 0 240 140"><line x1="15" y1="115" x2="225" y2="115" stroke="#475569" stroke-width="2"/><circle cx="48" cy="103" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><line x1="58" y1="108" x2="122" y2="68" stroke="#f97316" stroke-width="8" stroke-linecap="round"/><line x1="122" y1="68" x2="165" y2="65" stroke="#ea580c" stroke-width="7" stroke-linecap="round"/><line x1="165" y1="65" x2="165" y2="113" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/><line x1="122" y1="68" x2="195" y2="35" stroke="#14b8a6" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 3"/><circle cx="122" cy="68" r="5" fill="#f1f5f9"/><text x="120" y="22" fill="#f97316" font-size="10" font-weight="700" text-anchor="middle">Pausa 2s · Pelvis Neutra</text></svg>`
+    },
+    {
+      cat: 'inferior',
+      title: '2. Sentadilla Tempo con Pausa (Tempo Pause Squat)',
+      muscles: 'Cuádriceps, glúteo mayor y aductores',
+      setup: 'De pie, pies ligeramente más anchos que los hombros, puntas 15–25° hacia afuera. Pecho erguido y brazos extendidos al frente para equilibrar.',
+      execution: 'Flexiona cadera y rodillas simultáneamente bajando en 3 segundos hasta el paralelo. Mantén 2 segundos inmóvil abajo sin rebotar y sube en 1 segundo.',
+      breathing: 'Inhala profundo antes de bajar, mantén presión abdominal en la pausa y exhala al subir.',
+      errors: 'Levantar talones o colapsar rodillas hacia adentro (valgo). Corrección: empuja las rodillas hacia el segundo dedo del pie.',
+      progression: 'Al completar 3×20 reps con RIR 1–2, abraza una mochila cargada con libros contra el pecho o colócala en la espalda.',
+      svg: `<svg viewBox="0 0 240 140"><line x1="25" y1="122" x2="215" y2="122" stroke="#475569" stroke-width="2"/><circle cx="118" cy="34" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><line x1="115" y1="45" x2="94" y2="84" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/><line x1="112" y1="54" x2="165" y2="54" stroke="#14b8a6" stroke-width="5" stroke-linecap="round"/><line x1="94" y1="84" x2="138" y2="86" stroke="#f97316" stroke-width="8" stroke-linecap="round"/><line x1="138" y1="86" x2="132" y2="120" stroke="#ea580c" stroke-width="7" stroke-linecap="round"/><text x="120" y="16" fill="#14b8a6" font-size="10" font-weight="700" text-anchor="middle">Bajada 3s · Pausa 2s abajo</text></svg>`
+    },
+    {
+      cat: 'inferior',
+      title: '3. Zancada Estática (Split Squat — Alternativa Segura a Búlgara)',
+      muscles: 'Cuádriceps, glúteo mayor y glúteo medio (estabilización)',
+      setup: 'Paso largo al frente con pies separados al ancho de caderas (como vías de tren). Pie trasero apoyado sobre la punta con talón elevado.',
+      execution: 'Desciende verticalmente en 3 segundos hasta que la rodilla trasera quede a 2–3 cm del suelo. Pausa 1 segundo y sube empujando con el pie delantero.',
+      breathing: 'Inhala al descender; exhala firmemente al impulsar hacia arriba.',
+      errors: 'Colocar un pie exactamente detrás del otro (pierdes equilibrio) o golpear la rodilla trasera contra el piso.',
+      progression: 'Usa apoyo ligero de dedos en una pared al inicio; cuando hagas 3×15 libre, eleva el pie trasero sobre un libro grueso.',
+      svg: `<svg viewBox="0 0 240 140"><line x1="20" y1="122" x2="220" y2="122" stroke="#475569" stroke-width="2"/><circle cx="116" cy="28" r="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><line x1="116" y1="39" x2="112" y2="76" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/><line x1="112" y1="76" x2="154" y2="78" stroke="#f97316" stroke-width="8" stroke-linecap="round"/><line x1="154" y1="78" x2="154" y2="120" stroke="#ea580c" stroke-width="7" stroke-linecap="round"/><line x1="112" y1="76" x2="86" y2="112" stroke="#f97316" stroke-width="7" stroke-linecap="round"/><line x1="86" y1="112" x2="62" y2="120" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/><text x="120" y="14" fill="#f97316" font-size="10" font-weight="700" text-anchor="middle">Ambos pies en suelo · Descenso vertical</text></svg>`
+    },
+    {
+      cat: 'inferior',
+      title: '4. Sentadilla Sumo, Abducción Lateral y Pantorrillas',
+      muscles: 'Aductores, glúteo medio/menor, gastrocnemio y sóleo',
+      setup: 'Sentadilla Sumo: pies 1,5× ancho de hombros y puntas 40° afuera. Abducción: tumbada de lado en línea recta. Pantorrillas: antepié sobre libro grueso.',
+      execution: 'En Sumo baja abriendo rodillas en línea con las puntas. En Abducción eleva la pierna superior 40° con el talón apuntando ligeramente arriba. En Pantorrillas pausa 2s abajo.',
+      breathing: 'Mantén respiración fluida y controlada sin contener el aire en ejercicios analíticos.',
+      errors: 'Rotar la cadera hacia atrás en abducciones o rebotar rápido en elevaciones de talones.',
+      progression: 'Añade mochila abrazada en Sentadilla Sumo y mochila sobre los muslos en elevación de talones sentada.',
+      svg: `<svg viewBox="0 0 240 140"><line x1="20" y1="115" x2="220" y2="115" stroke="#475569" stroke-width="2"/><circle cx="46" cy="102" r="9" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><line x1="56" y1="104" x2="125" y2="104" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/><line x1="125" y1="104" x2="195" y2="108" stroke="#475569" stroke-width="6" stroke-linecap="round"/><line x1="125" y1="104" x2="192" y2="62" stroke="#f97316" stroke-width="7" stroke-linecap="round"/><path d="M175 95 Q185 80 180 68" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="3 2"/><text x="120" y="24" fill="#14b8a6" font-size="10" font-weight="700" text-anchor="middle">Glúteo Medio · Talón ligeramente arriba</text></svg>`
+    },
+    {
+      cat: 'inferior',
+      title: '5. Deslizamiento de Talones en Suelo y Hip Thrust en Sofá',
+      muscles: 'Isquiotibiales (bíceps femoral, semitendinoso) y glúteo mayor',
+      setup: 'Deslizamiento: boca arriba en piso liso con calcetines/toalla bajo talones. Hip Thrust: borde inferior de escápulas apoyado en sofá firme contra pared.',
+      execution: 'En deslizamiento eleva cadera, extiende talones en 3s y recoge arrastrando hacia glúteos. En Hip Thrust empuja con talones manteniendo mentón recogido.',
+      breathing: 'Exhala durante la flexión de rodilla (arrastre) y en el empuje ascendente del Hip Thrust.',
+      errors: 'Dejar caer la cadera al suelo durante el deslizamiento o hiperextender el cuello mirando al techo en Hip Thrust.',
+      progression: 'Si recoger ambos talones cuesta mucho, haz solo la fase de extensión lenta (4s), apoya cadera, recoge y repite.',
+      svg: `<svg viewBox="0 0 240 140"><rect x="18" y="68" width="44" height="52" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/><line x1="15" y1="120" x2="225" y2="120" stroke="#475569" stroke-width="2"/><circle cx="52" cy="56" r="9" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><line x1="60" y1="68" x2="126" y2="68" stroke="#f97316" stroke-width="8" stroke-linecap="round"/><line x1="126" y1="68" x2="176" y2="70" stroke="#ea580c" stroke-width="7" stroke-linecap="round"/><line x1="176" y1="70" x2="176" y2="118" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/><text x="135" y="34" fill="#f97316" font-size="10" font-weight="700" text-anchor="middle">Hip Thrust · Escápulas en Sofá Firme</text></svg>`
+    },
+    {
+      cat: 'inferior',
+      title: '6. Peso Muerto Rumano Unilateral Asistido y Zancada Reversa',
+      muscles: 'Isquiotibiales en estiramiento, glúteo mayor y cuádriceps',
+      setup: 'Rumano asistido: de pie junto a pared apoyando suavemente una mano. Rodilla de apoyo con microflexión fija de 10–15°.',
+      execution: 'Lleva la cadera hacia atrás inclinando el torso con espalda recta mientras la pierna libre sube atrás en línea con el tronco. Siente estiramiento en el isquio y sube.',
+      breathing: 'Inhala al llevar la cadera atrás; exhala al regresar a la vertical contrayendo glúteo.',
+      errors: 'Redondear la zona lumbar o doblar demasiado la rodilla convirtiéndolo en sentadilla.',
+      progression: 'Sostén una mochila cargada con la mano libre para incrementar la tensión en isquiotibiales.',
+      svg: `<svg viewBox="0 0 240 140"><line x1="20" y1="122" x2="220" y2="122" stroke="#475569" stroke-width="2"/><circle cx="174" cy="54" r="9" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><line x1="164" y1="58" x2="114" y2="64" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/><line x1="114" y1="64" x2="54" y2="56" stroke="#14b8a6" stroke-width="6" stroke-linecap="round"/><line x1="114" y1="64" x2="118" y2="120" stroke="#f97316" stroke-width="7" stroke-linecap="round"/><text x="120" y="24" fill="#f97316" font-size="10" font-weight="700" text-anchor="middle">Bisagra de Cadera · Espalda Plana</text></svg>`
+    },
+    {
+      cat: 'superior',
+      title: '7. Flexiones Inclinadas y Flexiones en Rodillas Excéntricas',
+      muscles: 'Pectoral mayor, deltoides anterior, tríceps y serrato anterior',
+      setup: 'Manos apoyadas en el borde de una mesa sólida o encimera, ligeramente más abiertas que los hombros. Cuerpo recto como una tabla.',
+      execution: 'Baja el pecho hacia el borde llevando los codos a 45° respecto al tronco (nunca abiertos en "T" a 90°). Empuja con firmeza.',
+      breathing: 'Inhala al descender el pecho; exhala al empujar.',
+      errors: 'Hundir la cadera (lordosis lumbar) o abrir los codos excesivamente hacia los lados.',
+      progression: 'Cuando domines 3×12 en mesa, pasa a una superficie más baja (sofá firme) y luego a flexiones completas en suelo.',
+      svg: `<svg viewBox="0 0 240 140"><rect x="165" y="64" width="55" height="58" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/><line x1="20" y1="122" x2="225" y2="122" stroke="#475569" stroke-width="2"/><circle cx="152" cy="42" r="9" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><line x1="144" y1="50" x2="56" y2="118" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/><line x1="136" y1="56" x2="174" y2="64" stroke="#14b8a6" stroke-width="6" stroke-linecap="round"/><text x="115" y="22" fill="#14b8a6" font-size="10" font-weight="700" text-anchor="middle">Codos a 45° · Bloque Corporal Recto</text></svg>`
+    },
+    {
+      cat: 'superior',
+      title: '8. Deslizamiento Prone en Suelo (Towel Pull — Espalda sin Barra)',
+      muscles: 'Dorsal ancho, romboides, trapecio medio/inferior y bíceps',
+      setup: 'Boca abajo sobre suelo liso con una toalla doblada bajo el pecho. Brazos extendidos al frente con palmas apoyadas firmes en el piso.',
+      execution: 'Tracciona con brazos y dorsales deslizando tu torso hacia adelante mientras llevas los codos hacia las costillas. Pausa 2s atrás.',
+      breathing: 'Exhala mientras traccionas el cuerpo hacia adelante; inhala al volver a extender.',
+      errors: 'Encoger los hombros hacia las orejas. Corrección: deprime escápulas llevando los hombros lejos de las orejas.',
+      progression: 'Aumenta la fricción apoyando una mochila ligera sobre la zona media de la espalda.',
+      svg: `<svg viewBox="0 0 240 140"><line x1="15" y1="115" x2="225" y2="115" stroke="#475569" stroke-width="2"/><rect x="115" y="108" width="46" height="6" rx="2" fill="#f1f5f9" opacity="0.6"/><circle cx="176" cy="96" r="9" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><line x1="166" y1="104" x2="54" y2="108" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/><polyline points="154,104 134,88 188,112" fill="none" stroke="#14b8a6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 85 L130 85" stroke="#f97316" stroke-width="2" marker-end="url(#arrow)"/><text x="120" y="28" fill="#14b8a6" font-size="10" font-weight="700" text-anchor="middle">Tracción Horizontal Segura en Suelo</text></svg>`
+    },
+    {
+      cat: 'superior',
+      title: '9. Remo Unilateral Inclinado con Mochila',
+      muscles: 'Dorsal ancho, trapecio medio, deltoides posterior y flexores del codo',
+      setup: 'Apoya una mano y una rodilla sobre una silla firme o cama, manteniendo el torso paralelo al suelo y espalda neutra.',
+      execution: 'Sujeta el asa superior de una mochila cargada con libros y tira del codo hacia tu cadera apretando la escápula.',
+      breathing: 'Inhala abajo con el brazo extendido; exhala al subir la mochila hacia la cadera.',
+      errors: 'Rotar el torso para dar impulso o llevar el codo hacia la oreja en lugar de hacia la cadera.',
+      progression: 'Añade libros o botellas de 1,5 L en saltos de 1,5–2 kg cuando completes 14–15 reps limpias.',
+      svg: `<svg viewBox="0 0 240 140"><rect x="45" y="76" width="125" height="46" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/><circle cx="166" cy="44" r="9" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><line x1="156" y1="50" x2="88" y2="56" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/><line x1="146" y1="52" x2="152" y2="76" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><polyline points="134,53 116,42 122,74" fill="none" stroke="#14b8a6" stroke-width="6" stroke-linecap="round"/><rect x="110" y="74" width="24" height="30" rx="5" fill="#f97316"/><text x="120" y="20" fill="#14b8a6" font-size="10" font-weight="700" text-anchor="middle">Codo hacia la Cadera · Espalda Neutra</text></svg>`
+    },
+    {
+      cat: 'superior',
+      title: '10. Press Pike, Accesorios de Brazos y Core (Plancha RKC / Dead Bug)',
+      muscles: 'Deltoides anterior/lateral/posterior, tríceps, bíceps y pared abdominal',
+      setup: 'Press Pike: cadera alta en "V" invertida. Dead Bug: boca arriba con zona lumbar pegada al piso y rodillas/brazos a 90°.',
+      execution: 'En Press Pike baja la coronilla formando un triángulo con tus manos. En Dead Bug extiende brazo y pierna opuesta lentamente sin despegar la lumbar.',
+      breathing: 'En Dead Bug exhala largo y profundo mientras extiendes las extremidades para activar el transverso abdominal.',
+      errors: 'Arquear la espalda baja en Dead Bug o plancha RKC.',
+      progression: 'Aumenta el tiempo bajo tensión o la carga de botellas/mochila en elevaciones laterales, pájaros y curl de bíceps.',
+      svg: `<svg viewBox="0 0 240 140"><line x1="20" y1="118" x2="220" y2="118" stroke="#475569" stroke-width="2"/><circle cx="52" cy="106" r="9" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/><line x1="62" y1="110" x2="132" y2="110" stroke="#14b8a6" stroke-width="7" stroke-linecap="round"/><line x1="94" y1="108" x2="54" y2="76" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><line x1="132" y1="110" x2="188" y2="96" stroke="#f97316" stroke-width="6" stroke-linecap="round"/><line x1="132" y1="110" x2="134" y2="74" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/><text x="120" y="24" fill="#14b8a6" font-size="10" font-weight="700" text-anchor="middle">Dead Bug · Lumbar Pegada al Suelo</text></svg>`
+    }
+  ];
+
+  /* ==========================================================================
+     INICIALIZACIÓN DE NAVEGACIÓN Y VISTAS
+     ========================================================================== */
+  const desktopNav = document.getElementById('desktopNav');
+  const mobileNav = document.getElementById('mobileNav');
+
+  SECTIONS.forEach((sec, idx) => {
+    // Desktop item
+    const li = document.createElement('li');
+    li.innerHTML = `<button class="nav-btn ${idx === 0 ? 'active' : ''}" data-target="${sec.id}">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${sec.icon}</svg>
+      <span>${sec.label}</span>
+    </button>`;
+    desktopNav.appendChild(li);
+
+    // Mobile tab
+    const mBtn = document.createElement('button');
+    mBtn.className = `mobile-tab ${idx === 0 ? 'active' : ''}`;
+    mBtn.dataset.target = sec.id;
+    mBtn.textContent = sec.short;
+    mobileNav.appendChild(mBtn);
+  });
+
+  function switchSection(targetId) {
+    document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+    document.getElementById(targetId).classList.add('active');
+
+    document.querySelectorAll('.nav-btn, .mobile-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === targetId);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.addEventListener('click', (e) => {
+    const navTrigger = e.target.closest('[data-target]');
+    if (navTrigger) {
+      switchSection(navTrigger.dataset.target);
+    }
+  });
+
+  /* ==========================================================================
+     RENDERIZADO DE SESIONES Y CHECKBOXES INTERACTIVOS
+     ========================================================================== */
+  const daySelector = document.getElementById('daySelector');
+  const sessionContainer = document.getElementById('sessionContainer');
+  let activeDayId = 'lunes';
+  let completedSets = JSON.parse(localStorage.getItem('hypertrophy_completed_sets') || '{}');
+
+  function renderDayButtons() {
+    daySelector.innerHTML = SESSIONS_DATA.map(s => `
+      <button class="day-pill ${s.id === activeDayId ? 'active' : ''}" onclick="selectDay('${s.id}')">
+        <span class="day-tag">${s.tag}</span>
+        <span>${s.day}</span>
+      </button>
+    `).join('');
+  }
+
+  window.selectDay = function(id) {
+    activeDayId = id;
+    renderDayButtons();
+    renderSessionDetail();
+  };
+
+  window.toggleSet = function(key) {
+    completedSets[key] = !completedSets[key];
+    localStorage.setItem('hypertrophy_completed_sets', JSON.stringify(completedSets));
+    renderSessionDetail();
+  };
+
+  function renderSessionDetail() {
+    const session = SESSIONS_DATA.find(s => s.id === activeDayId);
+    if (!session) return;
+
+    if (session.exercises.length === 0) {
+      sessionContainer.innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+            <h3 style="font-size:1.25rem;">${session.title}</h3>
+            <span class="badge badge-teal">${session.duration}</span>
+          </div>
+          <p><strong>Objetivo fisiológico:</strong> ${session.objective}</p>
+          <div class="callout">
+            <div class="callout-title">Protocolo Recomendado</div>
+            <p style="margin-bottom:0;">${session.warmup}</p>
+          </div>
+        </div>`;
+      return;
+    }
+
+    const rowsHtml = session.exercises.map((ex, exIdx) => {
+      let checksHtml = '';
+      for (let i = 1; i <= ex.sets; i++) {
+        const key = `${session.id}_${exIdx}_${i}`;
+        const done = !!completedSets[key];
+        checksHtml += `<button class="set-check-btn ${done ? 'done' : ''}" onclick="toggleSet('${key}')" title="Marcar serie ${i}">${done ? '✓' : 'S' + i}</button>`;
+      }
+
+      return `
+        <tr>
+          <td><strong>${exIdx + 1}. ${ex.name}</strong><div style="font-size:0.78rem; color:var(--accent-teal); margin-top:0.2rem;">Tempo: ${ex.tempo}</div></td>
+          <td><strong>${ex.sets}</strong> × ${ex.reps}<div class="set-checks">${checksHtml}</div></td>
+          <td><span class="badge badge-coral">RIR ${ex.rir}</span></td>
+          <td><button class="btn" style="padding:0.3rem 0.6rem; font-size:0.78rem;" onclick="startTimer(${ex.rest})">⏱ ${ex.rest}s</button></td>
+          <td style="font-size:0.84rem;">${ex.cue}</td>
+        </tr>`;
+    }).join('');
+
+    sessionContainer.innerHTML = `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.65rem;">
+          <h3 style="font-size:1.22rem;">${session.title}</h3>
+          <span class="badge badge-teal">Duración: ${session.duration}</span>
+        </div>
+        <p style="font-size:0.9rem;"><strong>Objetivo de la sesión:</strong> ${session.objective}</p>
+        <div class="callout" style="margin:0.85rem 0;">
+          <div class="callout-title">Calentamiento Específico (8–10 minutos)</div>
+          <p style="font-size:0.86rem; margin-bottom:0;">${session.warmup}</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%;">Ejercicio y Tempo</th>
+                <th style="width:19%;">Series / Check</th>
+                <th style="width:10%;">Intensidad</th>
+                <th style="width:11%;">Descanso</th>
+                <th style="width:36%;">Indicaciones Técnicas Clave</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
+  renderDayButtons();
+  renderSessionDetail();
+
+  /* ==========================================================================
+     ENCICLOPEDIA TÉCNICA FILTRABLE
+     ========================================================================== */
+  const exerciseListContainer = document.getElementById('exerciseListContainer');
+  const exerciseSearch = document.getElementById('exerciseSearch');
+  let activeCatFilter = 'all';
+
+  function renderEncyclopedia() {
+    const query = exerciseSearch.value.toLowerCase().trim();
+    const filtered = EXERCISES_ENCYCLOPEDIA.filter(item => {
+      const matchCat = activeCatFilter === 'all' || item.cat === activeCatFilter;
+      const matchQuery = !query ||
+        item.title.toLowerCase().includes(query) ||
+        item.muscles.toLowerCase().includes(query) ||
+        item.execution.toLowerCase().includes(query);
+      return matchCat && matchQuery;
+    });
+
+    if (filtered.length === 0) {
+      exerciseListContainer.innerHTML = `<div class="card"><p style="margin-bottom:0;">No se encontraron ejercicios con ese término de búsqueda.</p></div>`;
+      return;
+    }
+
+    exerciseListContainer.innerHTML = filtered.map(ex => `
+      <article class="exercise-card">
+        <div class="exercise-card-grid">
+          <div class="exercise-visual">
+            ${ex.svg}
+            <div class="visual-caption">Esquema biomecánico y alineación articular</div>
+          </div>
+          <div class="exercise-body">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem;">
+              <h3 style="font-size:1.12rem;">${ex.title}</h3>
+              <span class="badge ${ex.cat === 'inferior' ? 'badge-coral' : 'badge-teal'}">${ex.cat === 'inferior' ? 'Tren Inferior' : 'Tren Superior / Core'}</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--accent-teal); margin-top:0.25rem;"><strong>Músculos implicados:</strong> ${ex.muscles}</p>
+            <div class="tech-grid">
+              <div class="tech-box">
+                <h4>Posición Inicial</h4>
+                <p>${ex.setup}</p>
+              </div>
+              <div class="tech-box">
+                <h4>Ejecución y Respiración</h4>
+                <p>${ex.execution} <em>(${ex.breathing})</em></p>
+              </div>
+              <div class="tech-box warn">
+                <h4>Errores Frecuentes y Corrección</h4>
+                <p>${ex.errors}</p>
+              </div>
+              <div class="tech-box">
+                <h4>Variantes y Progresión</h4>
+                <p>${ex.progression}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  exerciseSearch.addEventListener('input', renderEncyclopedia);
+  document.querySelectorAll('.filter-cat').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-cat').forEach(b => b.classList.remove('btn-teal', 'active'));
+      btn.classList.add('btn-teal', 'active');
+      activeCatFilter = btn.dataset.cat;
+      renderEncyclopedia();
+    });
+  });
+
+  renderEncyclopedia();
+
+  /* ==========================================================================
+     SLIDER INTERACTIVO DE RIR / RPE
+     ========================================================================== */
+  const RIR_INFO = [
+    {
+      head: 'RIR 0 · RPE 10 (Fallo Muscular / Técnico)',
+      tag: 'Solo última serie de ejercicios analíticos seguros',
+      text: 'Has alcanzado el límite en el que no puedes completar una repetición más con buena técnica. Úsalo únicamente en ejercicios de bajo riesgo articular como abducciones laterales, elevaciones de talones, elevaciones laterales o curl de bíceps.'
+    },
+    {
+      head: 'RIR 1 · RPE 9 (1 Repetición en Reserva)',
+      tag: 'Muy alta tensión mecánica · Final de bloques',
+      text: 'Detienes la serie sabiendo que podrías hacer 1 repetición limpia adicional, pero no 2. Excelente estímulo hipertrófico en puentes de glúteos, sentadilla sumo, deslizamiento de talones y remo con mochila.'
+    },
+    {
+      head: 'RIR 2 · RPE 8 (2 Repeticiones en Reserva)',
+      tag: 'Zona Óptima Base para Multiarticulares',
+      text: 'Detienes la serie cuando todavía conservas energía para 2 repeticiones más con técnica perfecta. Es el punto ideal para sentadillas tempo, zancadas estáticas, peso muerto rumano y flexiones inclinadas sin acumular fatiga excesiva.'
+    },
+    {
+      head: 'RIR 3 · RPE 7 (3 Repeticiones en Reserva)',
+      tag: 'Adaptación Inicial / Mala Noche de Sueño',
+      text: 'Esfuerzo moderado-alto con amplio margen técnico. Utilízalo durante la primera semana de adaptación si sientes muchas agujetas, o cuando hayas dormido menos de 6 horas.'
+    },
+    {
+      head: 'RIR 4+ · RPE ≤ 6 (Series de Aproximación)',
+      tag: 'Calentamiento Específico / Descarga',
+      text: 'Carga ligera utilizada exclusivamente en las series de aproximación previas al primer ejercicio de cada sesión o durante una semana de descarga planificada.'
+    }
+  ];
+
+  const rirSlider = document.getElementById('rirSlider');
+  function updateRirDisplay() {
+    const val = parseInt(rirSlider.value, 10);
+    const info = RIR_INFO[val];
+    document.getElementById('rirHeadline').textContent = info.head;
+    document.getElementById('rirTag').textContent = info.tag;
+    document.getElementById('rirExplanation').textContent = info.text;
+  }
+  rirSlider.addEventListener('input', updateRirDisplay);
+  updateRirDisplay();
+
+  /* ==========================================================================
+     BITÁCORA DE ENTRENAMIENTO (LOCALSTORAGE)
+     ========================================================================== */
+  const DEFAULT_LOGS = [
+    { date: 'Sem 1 · Lunes', exercise: 'Puente de Glúteos Unilateral', load: 'Peso corporal', result: '12, 11, 10 / pierna (RIR 2)' },
+    { date: 'Sem 1 · Lunes', exercise: 'Sentadilla Tempo con Pausa', load: 'Peso corporal (3-2-1-0)', result: '15, 14, 13 (RIR 2)' },
+    { date: 'Sem 1 · Martes', exercise: 'Flexiones Inclinadas en Mesa', load: 'Peso corporal', result: '10, 9, 8 (RIR 2)' }
+  ];
+
+  let workoutLogs = JSON.parse(localStorage.getItem('hypertrophy_workout_logs') || 'null') || [...DEFAULT_LOGS];
+  const logTableBody = document.getElementById('logTableBody');
+
+  function saveAndRenderLogs() {
+    localStorage.setItem('hypertrophy_workout_logs', JSON.stringify(workoutLogs));
+    logTableBody.innerHTML = workoutLogs.map((item, idx) => `
+      <tr>
+        <td><strong>${item.date}</strong></td>
+        <td>${item.exercise}</td>
+        <td><span class="badge badge-slate">${item.load}</span></td>
+        <td style="color:var(--text-primary);">${item.result}</td>
+        <td><button class="btn" style="padding:0.25rem 0.5rem; font-size:0.75rem;" onclick="deleteLog(${idx})">Borrar</button></td>
+      </tr>
+    `).join('');
+  }
+
+  window.deleteLog = function(idx) {
+    workoutLogs.splice(idx, 1);
+    saveAndRenderLogs();
+  };
+
+  document.getElementById('logForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    workoutLogs.unshift({
+      date: document.getElementById('logDate').value.trim(),
+      exercise: document.getElementById('logExercise').value.trim(),
+      load: document.getElementById('logLoad').value.trim(),
+      result: document.getElementById('logResult').value.trim()
+    });
+    e.target.reset();
+    saveAndRenderLogs();
+    showLogMsg('Registro guardado correctamente en tu bitácora local.');
+  });
+
+  document.getElementById('exportLogsBtn').addEventListener('click', () => {
+    const text = workoutLogs.map(l => `${l.date} | ${l.exercise} | ${l.load} | ${l.result}`).join('\n');
+    const temp = document.createElement('textarea');
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    showLogMsg('Bitácora copiada al portapapeles.');
+  });
+
+  document.getElementById('resetLogsBtn').addEventListener('click', () => {
+    workoutLogs = [...DEFAULT_LOGS];
+    saveAndRenderLogs();
+    showLogMsg('Bitácora restaurada con los registros de ejemplo.');
+  });
+
+  function showLogMsg(msg) {
+    const fb = document.getElementById('logFeedback');
+    fb.textContent = msg;
+    fb.style.display = 'block';
+    setTimeout(() => { fb.style.display = 'none'; }, 3200);
+  }
+
+  saveAndRenderLogs();
+
+  /* ==========================================================================
+     TEMPORIZADOR DE DESCANSO CON ALERTA SONORA (WEB AUDIO API)
+     ========================================================================== */
+  let timerInterval = null;
+  let remainingSeconds = 90;
+  const timerDisplay = document.getElementById('timerDisplay');
+
+  function formatTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function playBeep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.45);
+    } catch (e) {}
+  }
+
+  window.startTimer = function(seconds) {
+    clearInterval(timerInterval);
+    remainingSeconds = seconds;
+    timerDisplay.classList.remove('finished');
+    timerDisplay.textContent = formatTime(remainingSeconds);
+
+    timerInterval = setInterval(() => {
+      remainingSeconds--;
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerDisplay.textContent = '00:00';
+        timerDisplay.classList.add('finished');
+        playBeep();
+      } else {
+        timerDisplay.textContent = formatTime(remainingSeconds);
+      }
+    }, 1000);
+  };
+
+  window.stopTimer = function() {
+    clearInterval(timerInterval);
+    timerDisplay.classList.remove('finished');
+    timerDisplay.textContent = '01:30';
+  };
+</script>
+</body>
+</html>
